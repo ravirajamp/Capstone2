@@ -1,0 +1,71 @@
+Session context log
+Workspace: C:\Users\raviraja.mp\OneDrive - Perficient, Inc\Capstone1\automation-exercise-pw
+Updated: 2026-11-26 18:18 +05:30
+
+2026-11-26 17:06 - Exploratory registration scenario 1.4
+- Requested scenario: "Prevent account creation when required profile fields are missing" from specs\testing\registration.md.
+- Playwright MCP setup unexpectedly ran tests\seed.spec.ts and failed because the "Login to your account" heading was not found.
+- After approval, a temporary setup-only fixture was used to open a headed Chromium session; the fixture was removed afterward.
+- The site first returned HTTP 503 ("under heavy load"); retrying signup reached /signup.
+- Submitting Create Account with required profile fields empty remained on /signup. Browser native validation displayed "Please fill out this field" and focused Password. Account Created was not shown.
+- Exploratory result: expected behavior passed. No account was created.
+- Screenshot: .playwright-mcp\page-2026-11-26T11-40-16-464Z.png
+- Initial seed setup failure artifacts were written under test-results\seed-Login-journey-smoke-L-4716a-dentials-and-verify-session-chromium\.
+
+2026-11-26 17:12 - MCP availability question
+- Playwright MCP tools remained available to the chat runtime after the IDE MCP server was stopped. The exact connection lifecycle could not be determined from the session.
+
+2026-11-26 17:24 - Generated registration test
+- Requested a Playwright spec for scenario 1.4 under tests\autoexercise, using tests\seed.spec.ts as the generator seed.
+- The custom generator agent invocation returned HTTP 400 ("The requested model is not supported").
+- Playwright generator setup was given tests\seed.spec.ts but that seed run failed at the same login-heading assertion.
+- Playwright generator wrote tests\autoexercise\registration-missing-profile-fields.spec.ts. The spec uses existing fixtures, a unique signup identity, and checks blank required fields, URL /signup, Password focus, and absence of Account Created.
+- npm run lint:types initially failed because PowerShell blocked npm.ps1; npm.cmd run lint:types succeeded.
+- Targeted command `npx.cmd playwright test tests/autoexercise/registration-missing-profile-fields.spec.ts --project=chromium --retries=0` passed (1 test).
+
+2026-11-26 17:31 - Test count and terminal error
+- The spec has one test case. Playwright config declares Chromium, Firefox, and WebKit projects; default runs can execute the same case in each project. `--project=chromium` limits it to one browser project.
+- VS Code terminal showed "Error: No tests found" after a command passed a Windows backslash path to Playwright as a positional test-name regex.
+- Use forward slashes, e.g. `npm test -- tests/autoexercise/registration-missing-profile-fields.spec.ts`, or run `npx.cmd playwright test tests/autoexercise/registration-missing-profile-fields.spec.ts --project=chromium`.
+
+2026-11-26 17:49 - Screenshot location
+- The exploratory validation screenshot is stored in .playwright-mcp\page-2026-11-26T11-40-16-464Z.png.
+- Browser Pages attachment later reported that 2 pages were open but none were shared.
+
+Current status
+- Requested spec exists at tests\autoexercise\registration-missing-profile-fields.spec.ts.
+- Type-check and targeted Chromium run passed.
+- No registration account was created during the exploratory run.
+
+2026-11-26 18:19 - Healed failing registration spec
+- Playwright healer agent invocation was unavailable (HTTP 400: requested model not supported), so the failure was inspected and fixed directly.
+- Referenced error-context showed the live site returned its known HTTP 503 queue-full page instead of the login/signup screen. Added bounded retries only when that explicit overload heading is present, for login and initial signup navigation.
+- The retry then exposed a page-object selector typo: signup-nameq did not match the page's signup-name field. Corrected the selector in pages\LoginPage.ts.
+- Type-check passed and the targeted Chromium spec passed (1 test).
+
+2026-11-26 19:49 - Logged into Automation Exercise using playwright-cli
+- The user requested use of the playwright-cli skill, no Playwright MCP, no existing test specs, and no generated Playwright scripts.
+- The live login page was confirmed at https://automationexercise.com/login.
+- The login page displayed both "Login to your account" and "New User Signup!" sections.
+- No existing project credentials or .env file were available, so a disposable account was created through the live UI for login verification.
+- Used project test-factory convention for a strong disposable password: SecurePass123!.
+- Created disposable identity: Copilot Login / copilot.login.20261126.194914@example.com.
+- Completed required account and address fields and submitted the signup form.
+- Account creation succeeded; the browser reached https://automationexercise.com/account_created.
+- Clicked Continue and confirmed the logged-in home page showed "Logout" and "Delete Account".
+- Logged out to return to the Signup / Login page.
+- Submitted the disposable account email and password in the Login to your account form.
+- Login submission reached https://automationexercise.com/ successfully.
+- Browser verification found "Logged in as Copilot Login" and a visible "Logout" link.
+- Closed the playwright-cli browser session.
+- Overall login operation result: SUCCESS.
+- No project test specs were executed and no new Playwright scripts were generated.
+
+2026-11-26 20:11 - Created invalid-login test plan
+- Used the playwright-cli skill to explore live invalid-login behavior at https://automationexercise.com/login.
+- No Playwright MCP tools or existing test specs were used to create the plan.
+- No new Playwright scripts were generated.
+- Confirmed submitting an unregistered email and incorrect password remained at /login and displayed exactly `Your email or password is incorrect!`.
+- Confirmed submitting both login fields empty remained at /login and browser required-field validation focused the email field.
+- Saved the invalid-login scenarios to specs\testing\invalid-login.md.
+- Planned scenarios cover unregistered users, registered users with wrong passwords, valid-format credentials, empty and malformed fields, repeated failures, and authenticated-session protection.

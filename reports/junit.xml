@@ -1,0 +1,50 @@
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="18.011844999999973">
+<testsuite name="products-cart.spec.ts" timestamp="2026-11-27T10:40:59.752Z" hostname="chromium" tests="2" failures="0" skipped="0" time="24.925" errors="0">
+<testcase name="Product search and cart @regression › TC02 - Data-driven search for &quot;Jeans&quot; returns matching products @smoke" classname="products-cart.spec.ts" time="10.627">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\products-cart-Product-sear-7cd95-rns-matching-products-smoke-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product search and cart @regression › TC03 - Add and remove products from cart" classname="products-cart.spec.ts" time="14.298">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\products-cart-Product-sear-19454-d-remove-products-from-cart-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="products-cart.spec.ts" timestamp="2026-11-27T10:40:59.752Z" hostname="firefox" tests="2" failures="0" skipped="0" time="21.042" errors="0">
+<testcase name="Product search and cart @regression › TC02 - Data-driven search for &quot;Jeans&quot; returns matching products @smoke" classname="products-cart.spec.ts" time="7.939">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\products-cart-Product-sear-7cd95-rns-matching-products-smoke-firefox\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product search and cart @regression › TC03 - Add and remove products from cart" classname="products-cart.spec.ts" time="13.103">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\products-cart-Product-sear-19454-d-remove-products-from-cart-firefox\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="products-cart.spec.ts" timestamp="2026-11-27T10:40:59.752Z" hostname="webkit" tests="2" failures="0" skipped="0" time="25.498" errors="0">
+<testcase name="Product search and cart @regression › TC02 - Data-driven search for &quot;Jeans&quot; returns matching products @smoke" classname="products-cart.spec.ts" time="8.596">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\products-cart-Product-sear-7cd95-rns-matching-products-smoke-webkit\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Product search and cart @regression › TC03 - Add and remove products from cart" classname="products-cart.spec.ts" time="16.902">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\products-cart-Product-sear-19454-d-remove-products-from-cart-webkit\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>
