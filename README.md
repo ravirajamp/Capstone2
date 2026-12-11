@@ -171,10 +171,3 @@ The initialized planner, generator, and healer definitions are in `.github/agent
 
 The reviewed cart/checkout plan is in `specs/testing/cart-and-checkout.md`. Generated tests are brought into `tests/` with POM, fixture, and JSON/factory patterns before commit.
 
-## Suggested presentation talking points
-
-1. Why POM + fixtures beat raw scripts for multi-engineer teams
-2. Locator priority and why `data-qa` reduces flake
-3. How unique test-data factories avoid shared-account collisions
-4. Trace/screenshot workflow for production triage
-5. Where network mocks, a11y, and visual checks fit in a CI quality gate
